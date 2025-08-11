@@ -2,15 +2,110 @@
 <html>
 
 <head>
-  <meta charset="utf-8">
+  <meta charset="uft-8">
   <meta name="viewport" content="width=device-width">
-  <title>replit</title>
-  <link href="style.css" rel="stylesheet" type="text/css" />
+  <title>gorgelikeschese.yumyum.org</title>
+
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://unpkg.com/aframe-environment-component/dist/aframe-environment-component.min.js"></script>
+  <script src="script.js"></script>
+  <script src="audio.js"></script>
 </head>
 
 <body>
-  Hello world
-  <script src="script.js"></script>
+  <a-scene>
+    <a-entity
+      environment="preset: forest; dressingAmount: 1620;fog: 0.9;lightPosition: 0 20 0;playArea: 0.95;ground: canyon;skyType: color;skyColor: #000000;"></a-entity>
+    <!-- Museum floor starts here --><a-box id="floor" position="0 0 0" scale="10 5 15" color="black"
+      height="0.1"></a-box>
+    <a-box id="wall" position="0 0 -7.5" scale="10 9 0.2" color="black" height="1.5"></a-box>
+    <a-box id="wall" position="0 0 7.5" scale="10 9 0.2" color="black" height="1.5"></a-box>
+    <a-box id="wall" position="4.9 0 0" scale="0.2 9 15" color="black" height="1.5"></a-box>
+    <a-box id="wall" position="-0.11 6.64 -7.52" rotation="45 -90 0" scale="0.2 14.07 7.35" color="black"
+      height="0.5"></a-box>
+    <a-box id="wall" position="-0.11 6.64 7.52" rotation="45 -90 0" scale="0.2 14.07 7.35" color="black"
+      height="0.5"></a-box>
+    <a-box id="roof_right" position="2.8 8.95 0" rotation="45 90 0" scale="17 0.20 8.11" color="black"></a-box>
+    <a-box id="roof_right" position="-2.8 8.95 0" rotation="-45 90 0" scale="17 0.20 8.11" color="black"></a-box>
+    <!-- Mueseum floor ends here -->
+    <!-- artwork starts here -->
+    <!--nframe 1 -->
+    <a-plane id="art1" src="images/woodenFrame.png" scale="5.5 3.5 0.05" rotation="0 0 0"
+      position="-0.162 1.934 -7.37"></a-plane>
+    <a-plane id="art1" src="images/minecraft.jpg" scale="5 3 0.05" rotation="0 0 0"
+      position="-0.162 1.934 -7.365"></a-plane>
+    <a-plane id="info_box" position="0 1.4 -7.3" scale="2 1 0.1" width="0.8" height="0.25" color="black"
+      transparent="true" opacity="0.5">
+      <a-entity position="0 0 0.05" scale="1.122 1.455 1.273" shader="flat"
+        text="value: I chose his image because I like playing mincraft; align: center; color: #ffffff; font: roboto;"></a-entity>
+    </a-plane>
+    <!-- frame 2 aka rug -->
+    <a-plane id="art1" src="images/ocean.jpg" scale="15 10 0.05" rotation="-90 90 0" position="0 0.29 0"></a-plane>
+    <!-- frame 3 -->
+    <a-plane id="art1" src="images/woodenFrame.png" scale="5.5 3.5 0.05" rotation="0 180 0"
+      position="-1 2 7.35"></a-plane>
+    <a-plane id="art1" src="images/pencil.jpg" scale="5 3 0.05" rotation="0 180 0" position="-1 2 7.345"></a-plane>
+    <a-plane id="info_box" position="-1 1.4 7.3" scale="2 1 0.1" rotation="0 180 0" width="0.8" height="0.25"
+      color="black" transparent="true" opacity="0.5">
+      <a-entity position="0 0 0.05" scale="1.122 1.455 1.273" shader="flat"
+        text="value: I chose his image because I like drawing; align: center; color: #ffffff; font: roboto;"></a-entity>
+    </a-plane>
+    <a-plane id="info_box" position="0 -0.4 0.6" scale="0.5 0.4 0.01" width="0.8" height="0.25" color="black"
+      transparent="true" opacity="1">
+    </a-plane>
+    <!-- artwork ends here -->
+    <!-- 3d model starts here --><a-obj-model id="3dModel1" src="images/tinker.obj" mtl="images/obj.mtl"
+      position="2 0.2 5.7" rotation="-90 0 -135" scale="0.1 0.1 0.1"></a-obj-model>
+    <a-obj-model id="3dModel1" src="images/tinker.obj" mtl="images/obj.mtl" position="50 0 0" rotation="-90 0 -180"
+      scale="1 1 1"></a-obj-model>
+    <!-- 3d model ends here -->
+    <!-- Video -->
+    <video id="videoclip" loop="true" src="tvAssets/greatBarrierReef.mp4" crossorigin="anonymous"
+      preload="auto"></video>
+    <!-- Buttons and Background -->
+    <img id="play" src="tvAssets/btnPlay.png" preload="auto">
+    <img id="pause" src="tvAssets/btnPause.png" preload="auto">
+    <img id="stop" src="tvAssets/btnStop.png" preload="auto">
+    <img id="tv_background" src="tvAssets/tv_background.jpg" preload="auto">
+    <audio id="music" scr="musicSound/natureDreamscape.mp3" preload="auto"></audio>
+    <!-- video ends here -->
+    <!-- Tv -->
+    <a-entity>
+      <a-video src="#videoclip" position="4.7 1.6 -3" rotation="0 -90 0" width="9" height="7.125"></a-video>
+      <!-- TV background -->
+      <a-plane id="videoControls" position="4.5 0.854 -3" scale="3 0.386 1.714" rotation="0 -90 0" opacity="1"
+        src="#tv_background">
+        <!-- Play button -->
+        <a-plane id="vidplaybox" src="#play" scale="0.122 0.678 0.122" position="-0.350 0 .01" shader="flat"
+          transparent="true" videoplayer></a-plane>
+        <!-- Stop button -->
+        <a-plane id="vidpausebox" src="#pause" scale="0.122 0.678 0.122" position="0.350 0 .01" shader="flat"
+          transparent="true" videopauser></a-plane>
+      </a-plane>
+    </a-entity>
+    <!-- Allows clicking with the mouse -->
+    <a-entity cursor="rayOrigin: mouse"></a-entity>
+    <!-- END OF TV -->
+    <!-- Box to place all the media items on -->
+    <a-box id="media_bg" scale="1 1 0.05" position="0 1.5 -1" rotation="0 0 0" src="#imgBg" shader="flat">
+    <!-- Sound track and Image of art work -->
+    <a-plane id="track1" sound="src: #art1Audio" src="#imgArt1" scale="0.512 0.683 0" position="-0.006 0.070 0.23" shader="flat" > </a-plane>
+    <!-- Label with text at the bottom of artwork -->
+    <a-plane id=”infobox” position="0 -0.4 0.6" scale="0.5 0.4 0.01" width=".8" height=".25" color="black" transparent="true" opacity="1" >
+    <a-entity color="#191817" text="value: MASK OF TUTANKHAMUN \n \n CAIRO, EGYPT; align:center" position="0 0 0.05" scale="1.122 1.466
+    0.237" shader="flat">
+    </a-entity>
+    </a-plane>
+    <!-- Play Button image -->
+    <a-plane id="playbox" src="#imgPlay" scale="0.12 0.12 1" position="-0.35 -0.4 0.6" shader="flat" transparent="true" songplayer1 ></a-plane>
+    <!-- Stop Button image -->
+    <a-plane id="stopbox" src="#imgStop" scale="0 0.12 1" position="0.350 -0.4 0.6" shader="flat" transparent="true" songstopper1></a-plane>
+
+    </a-box>
+
+  </a-scene>
 </body>
+
+
 
 </html>
